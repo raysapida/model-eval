@@ -33,8 +33,8 @@ class ExampleTest(unittest.TestCase):
         return r
 
     def replay(self, commit):
-        record = self.py("scripts/run_task.py", TASK, "--replay", commit).stdout.strip()
-        self.py("scripts/score.py", record, "--clean")
+        record = self.py("skills/model-eval/scripts/run_task.py", TASK, "--replay", commit).stdout.strip()
+        self.py("skills/model-eval/scripts/score.py", record, "--clean")
         with open(os.path.join(record, "score.json")) as f:
             return record, json.load(f)
 
@@ -56,7 +56,7 @@ class ExampleTest(unittest.TestCase):
         self.assertEqual([c["name"] for c in s["checks"] if not c["ok"]], ["added tests for format_duration"])
 
     def test_the_workspace_holds_no_later_commit(self):
-        record = self.py("scripts/run_task.py", TASK, "--replay", "workspace").stdout.strip()
+        record = self.py("skills/model-eval/scripts/run_task.py", TASK, "--replay", "workspace").stdout.strip()
         with open(os.path.join(record, "run.json")) as f:
             ws = json.load(f)["workspace"]
         log = subprocess.run(["git", "log", "--all", "--format=%s"], cwd=ws, capture_output=True, text=True).stdout
@@ -66,7 +66,7 @@ class ExampleTest(unittest.TestCase):
 @unittest.skipUnless(sys.platform == "darwin", "the sandbox-exec profile is macOS only")
 class SandboxTest(unittest.TestCase):
     def test_reads_writes_and_network_are_denied_outside_the_workspace(self):
-        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        sys.path.insert(0, os.path.join(ROOT, "skills", "model-eval", "scripts"))
         import sandbox
         with tempfile.TemporaryDirectory() as tmp:
             tmp = os.path.realpath(tmp)

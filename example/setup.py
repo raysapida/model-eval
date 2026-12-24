@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "skills", "model-eval", "scripts"))
 import eval_lib as lib  # noqa: E402
 
 REPO = os.path.join(lib.WORK, "example-source", "durations")

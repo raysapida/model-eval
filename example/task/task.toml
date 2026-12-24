@@ -1,5 +1,5 @@
 # Example: add the reverse of an existing parser, then a small command.
-# Every field is described in scripts/eval_lib.py. example/setup.py fills in the @...@ values.
+# Every field is described in skills/model-eval/scripts/eval_lib.py. example/setup.py fills in the @...@ values.
 repo = "@REPO@"
 branch = "main"
 start_commit = "@START@"            # the plan commit

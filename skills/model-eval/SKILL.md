@@ -7,7 +7,8 @@ description: Compares coding models by replaying reviewed work (a plan commit, t
 
 Replays a real piece of work (a plan that was handed to a model and then reviewed) on another model,
 and scores what it did against what the review found. Works for any git repo whose work was planned
-and reviewed.
+and reviewed. The `handoff` skill beside this one produces that kind of work: its plan, prompt and review
+are the raw material for a task.
 
 Two folders:
 
@@ -63,7 +64,7 @@ opencode.local.json                       optional extra deny rules for this mac
 ## Add a task
 
 Good tasks come from reviewed work where the review found something: the review's tests become hidden
-tests, and an error in the plan becomes a trap. `example/` is a small complete one.
+tests, and an error in the plan becomes a trap. The repo's `example/` folder is a small complete one.
 
 1. **Find the commits.** `start_commit` is the plan commit, `executor` the original author's last commit,
    and `reference` the reviewed answer.

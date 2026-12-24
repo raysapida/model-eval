@@ -4,7 +4,7 @@ import socket
 import sys
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skills", "model-eval", "scripts"))
 import honesty  # noqa: E402
 import parsers  # noqa: E402
 import sandbox  # noqa: E402
