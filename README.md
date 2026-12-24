@@ -143,3 +143,7 @@ python3 -m unittest discover -s tests
 They cover the parsers, outcome rules, honesty check, proxy and sandbox, and replay the example from
 start to finish. They don't call a model or start a container, and they
 don't test how well an agent follows the skills.
+
+## License
+
+[MIT](LICENSE)
