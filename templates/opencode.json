@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "external_directory": "deny",
+    "shell": {
+      "*": "allow",
+      "*../*": "deny",
+      "cd *": "deny",
+      "*git push*": "deny",
+      "*cargo install*": "deny",
+      "*cargo update*": "deny",
+      "*cargo add*": "deny",
+      "*cargo clean*": "deny",
+      "*rustup*": "deny",
+      "docker *": "deny",
+      "*; docker*": "deny",
+      "*&& docker*": "deny",
+      "*| docker*": "deny",
+      "*find / *": "deny",
+      "aws *": "deny",
+      "*; aws *": "deny",
+      "*&& aws *": "deny",
+      "*terraform *": "deny",
+      "*sam deploy*": "deny",
+      "*sam sync*": "deny",
+      "*pip install*": "deny",
+      "*pip uninstall*": "deny"
+    }
+  },
+  "provider": {
+    "ollama-cloud": {
+      "models": {
+        "inkling-2-small": {
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        }
+      }
+    }
+  }
+}

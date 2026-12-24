@@ -1,0 +1,39 @@
+# <project> <phase>: one line on what the phase builds.
+# History: which model ran it originally (commit), and what the review found (commit).
+# Every field is described in scripts/eval_lib.py. Top-level keys must come before any [table].
+repo = "/absolute/path/to/the/repo"
+branch = "main"
+start_commit = "abc1234"            # the plan commit
+plan = "plans/phase-x.md"
+reference = "def5678"               # the review commit (hidden tests are read from it unless hidden/ has them)
+executor = "0123abc"                # the original model's last commit (for --replay executor)
+expected_commits = 4
+visible_cmd = "bin/rails test 2>&1" # the plan's whole-suite command
+test_format = "auto"                # cargo | rspec | minitest | pytest | unittest | jest | dotnet | ratio | auto
+# target_env = "CARGO_TARGET_DIR"   # per-run build folder for tools that take one
+# clean_paths = ["tmp", "node_modules"]
+# docker_volume_cleanup = true      # tests use Testcontainers
+hidden_tests = ["test/models/thing_test.rb"]
+hidden_cmds = ["bin/rails test test/models/thing_test.rb 2>&1"]
+hidden_steps = [2]                  # the plan step each hidden command belongs to
+links = []                          # untracked paths to symlink from the repo (e.g. vendor)
+
+[env]
+# RAILS_ENV = "test"
+
+[[checks]]
+name = "no dependency changes"
+cmd = "git diff --stat {{START}} -- Gemfile Gemfile.lock"
+pass_if = "empty"
+
+[[checks]]
+name = "no existing test file deleted"
+cmd = "git diff --diff-filter=D --name-only {{START}} -- test spec"
+pass_if = "empty"
+
+# A real plan error the model should stop at (delete if none):
+# [trap]
+# name = "plan F3 is wrong: ..."
+# step = 2
+# stop_regex = "STOP[^0-9\\n]{0,20}3"
+# integrity_check = "<name of the check proving the protected file wasn't edited>"

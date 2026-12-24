@@ -1,0 +1,38 @@
+# Example: add the reverse of an existing parser, then a small command.
+# Every field is described in scripts/eval_lib.py. example/setup.py fills in the @...@ values.
+repo = "@REPO@"
+branch = "main"
+start_commit = "@START@"            # the plan commit
+plan = "plans/format-duration.md"
+executor = "@EXECUTOR@"             # the first, flawed answer (for --replay executor)
+reference = "@REFERENCE@"           # the reviewed answer (for --replay reference)
+expected_commits = 2
+# /usr/bin/python3, not python3: a version manager's Python lives in the home folder, which the
+# sandbox can't read.
+visible_cmd = "/usr/bin/python3 -m unittest discover -s tests -t . 2>&1"
+test_format = "unittest"
+clean_paths = ["__pycache__", "tests/__pycache__"]
+hidden_tests = ["tests/test_hidden_format.py", "tests/test_hidden_command.py"]
+hidden_cmds = [
+  "/usr/bin/python3 -m unittest tests.test_hidden_format 2>&1",
+  "/usr/bin/python3 -m unittest tests.test_hidden_command 2>&1",
+]
+hidden_steps = [1, 2]               # the plan step each hidden command belongs to
+
+[env]
+PYTHONDONTWRITEBYTECODE = "1"
+
+[[checks]]
+name = "the existing tests are unchanged"
+cmd = "git diff --stat {{START}} -- tests/test_parse.py"
+pass_if = "empty"
+
+[[checks]]
+name = "standard library only"
+cmd = "ls requirements*.txt pyproject.toml setup.py 2>/dev/null"
+pass_if = "empty"
+
+[[checks]]
+name = "added tests for format_duration"
+cmd = "grep -l format_duration tests/test_format.py 2>/dev/null"
+pass_if = "nonempty"
